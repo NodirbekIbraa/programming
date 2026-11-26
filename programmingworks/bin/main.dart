@@ -30,7 +30,9 @@
 // import 'structural/decorator/basic_order.dart';
 // import 'structural/decorator/gift_wrap_decorator.dart';
 // import 'structural/decorator/express_delivery_decorator.dart';
-import 'structural/facade/travel_facade.dart';
+// import 'structural/facade/travel_facade.dart';
+// import 'structural/flyweight/world.dart';
+import 'structural/proxy/bank_app.dart';
 
 void main() {
 //   // // abstract factory
@@ -117,7 +119,24 @@ void main() {
   // print('${order.getDescription()}: ${order.getPrice()} so\'m');
 
   // facade
-  final travel = TravelFacade();
-  travel.bookTrip('Tashkent', 'Hilton', 5000000);
-  travel.cancelTrip('Tashkent', 'Hilton', 5000000);
+  // final travel = TravelFacade();
+  // travel.bookTrip('Tashkent', 'Hilton', 5000000);
+  // travel.cancelTrip('Tashkent', 'Hilton', 5000000);
+
+  // flyweight
+  // final world = World();
+  // world.addBlock(0, 0, 0, 'Grass');
+  // world.addBlock(1, 0, 0, 'Grass');
+  // world.addBlock(2, 0, 0, 'Stone');
+  // world.addBlock(3, 0, 0, 'Grass');
+  // world.addBlock(4, 0, 0, 'Dirt');
+  // world.render();
+
+  // final b = world.blocks;
+  // print('Grass[0] == Grass[1]: ${b[0].type == b[1].type}');
+  // print('Grass[0] == Grass[3]: ${b[0].type == b[3].type}');
+  // print('Grass == Stone: ${b[0].type == b[2].type}');
+
+  // proxy
+  BankApp().run();
 }
