@@ -8,7 +8,7 @@ class RealBankAccount implements BankAccount {
   @override
   void withdraw(double amount) {
     if (amount > _balance) {
-      print('Mablag\' yetarli emas. Balans: $_balance');
+      print('Mablag yetarli emas. Balans: $_balance');
       return;
     }
     _balance -= amount;
