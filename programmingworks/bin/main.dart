@@ -32,7 +32,11 @@
 // import 'structural/decorator/express_delivery_decorator.dart';
 // import 'structural/facade/travel_facade.dart';
 // import 'structural/flyweight/world.dart';
-import 'structural/proxy/bank_app.dart';
+// import 'structural/proxy/bank_app.dart';
+import 'behavioral/chain/ticket.dart';
+import 'behavioral/chain/chat_bot.dart';
+import 'behavioral/chain/operator.dart';
+import 'behavioral/chain/manager.dart';
 
 void main() {
 //   // // abstract factory
@@ -138,5 +142,14 @@ void main() {
   // print('Grass == Stone: ${b[0].type == b[2].type}');
 
   // proxy
-  BankApp().run();
+  // BankApp().run();
+
+  // chain of responsibility
+  final support = ChatBot();
+  support.setNext(Operator()).setNext(Manager());
+
+  support.handle(Ticket(1, "Parolni qanday o'zgartiraman?", 1));
+  support.handle(Ticket(2, "To'lov o'tmadi", 2));
+  support.handle(Ticket(3, 'Pulni qaytarish', 3));
+  support.handle(Ticket(4, "Ma'lumotlar sizib chiqdi", 4));
 }
